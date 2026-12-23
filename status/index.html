@@ -72,16 +72,12 @@ tr.detail td{background:var(--soft);padding:6px 24px 22px 28px}
 .app ul{margin:0;padding-left:0;list-style:none}
 .app li{margin:0 0 12px}
 .app small{color:var(--muted);display:block;font-size:13.5px}
-footer{margin-top:80px;padding:22px 56px 40px;border-top:1px solid var(--ink);font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);display:flex;flex-wrap:wrap;gap:6px 16px;align-items:center}
-footer a{color:var(--ink);text-decoration:none}
-footer a:hover{border-bottom:1px solid var(--ink)}
-footer b{color:var(--ink);font-weight:500;border-bottom:1px solid var(--ink)}
 .reveal{opacity:0;transform:translateY(12px);animation:in .9s cubic-bezier(.2,.7,.2,1) forwards}
 @keyframes in{to{opacity:1;transform:none}}
 .d1{animation-delay:.05s}.d2{animation-delay:.15s}.d3{animation-delay:.25s}.d4{animation-delay:.35s}.d5{animation-delay:.45s}.d6{animation-delay:.55s}
 @media (prefers-reduced-motion:reduce){.reveal{animation:none;opacity:1;transform:none}.dot{animation:none}html{scroll-behavior:auto}}
 @media (max-width:760px){
- header,section,.pillrow,footer{padding-left:20px;padding-right:20px}
+ header,section,.pillrow{padding-left:20px;padding-right:20px}
  header{grid-template-columns:1fr;padding-top:40px}
  .ph{order:-1;width:128px;height:128px}
  h1{font-size:42px}
@@ -104,7 +100,7 @@ footer b{color:var(--ink);font-weight:500;border-bottom:1px solid var(--ink)}
  body{font-size:10.5pt}
  .reveal{animation:none;opacity:1;transform:none}
  tr.detail{display:table-row!important}
- .hint,footer nav{display:none}
+ .hint{display:none}
  .dot{animation:none}
  section,tr,.kpi,.ask{break-inside:avoid}
  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
@@ -243,9 +239,6 @@ tr.early-toggle[aria-expanded="true"] .chev{transform:rotate(90deg)}
  </div>
 </section>
 
-<footer>
- <nav>Other versions: <a href="../">Roadmap</a> &middot; <b>Status report</b> &middot; <a href="../board/">Board</a> &middot; <a href="../releases/">Release notes</a> &middot; <a href="../meet/">Meet</a></nav>
-</footer>
 </main>
 <script>
 (function(){
