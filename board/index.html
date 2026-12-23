@@ -31,10 +31,6 @@ a{color:var(--accent-dark)}
 .brand h1{font-size:17px;margin:0;letter-spacing:.08em;font-weight:700;white-space:nowrap}
 .brand h1 span{color:var(--accent);font-weight:400}
 .brand p{margin:0;font-size:12px;color:#B8BBC2}
-.chips{display:flex;flex-wrap:wrap;gap:8px;margin-left:auto}
-.chip{font:inherit;font-size:13px;color:#E8E9EC;background:transparent;border:1px solid #4A4E57;border-radius:999px;padding:6px 14px;cursor:pointer;transition:background .15s,border-color .15s}
-.chip:hover{border-color:#8A8E97}
-.chip[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:600}
 
 /* layout */
 main{max-width:1400px;margin:0 auto;padding:20px}
@@ -112,10 +108,6 @@ details.settings[open] summary::before{transform:rotate(45deg)}
 .pills{display:flex;flex-wrap:wrap;gap:6px}
 .pill{font-size:13px;background:#F5F1EB;border:1px solid var(--line);border-radius:999px;padding:3px 11px}
 
-footer{max-width:1400px;margin:0 auto;padding:8px 20px 36px;font-size:13px;color:var(--muted)}
-footer nav{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center}
-footer a{color:var(--accent-dark)}
-footer [aria-current="page"]{color:var(--ink);font-weight:700;text-decoration:none}
 
 /* drawer */
 .scrim{position:fixed;inset:0;background:rgba(34,37,43,.45);opacity:0;pointer-events:none;transition:opacity .2s;z-index:40}
@@ -147,8 +139,7 @@ footer [aria-current="page"]{color:var(--ink);font-weight:700;text-decoration:no
   .layout{grid-template-columns:1fr}
   .col.backlog{grid-column:auto}
   .col.done .col-body{max-height:none;overflow:visible}
-  .chips{margin-left:0}
-  .topbar{position:static}
+    .topbar{position:static}
 }
 @media (prefers-reduced-motion:reduce){
   *{transition:none!important;scroll-behavior:auto!important}
@@ -158,7 +149,7 @@ footer [aria-current="page"]{color:var(--ink);font-weight:700;text-decoration:no
   body{background:#fff;font-size:11pt}
   .topbar{position:static;background:#fff;color:#000;border-bottom:2px solid #000}
   .brand p{color:#333}
-  .chips,.scrim,.drawer,.next .row,.btn{display:none!important}
+  .scrim,.drawer,.next .row,.btn{display:none!important}
   .layout{display:block}
   .about,.col,.card,details.settings{box-shadow:none;break-inside:avoid;margin-bottom:10px}
   .col{background:#fff}
@@ -167,8 +158,7 @@ footer [aria-current="page"]{color:var(--ink);font-weight:700;text-decoration:no
   .card .pdesc{display:block;font-size:10.5pt}
   .card .pdesc ul{margin:4px 0 0;padding-left:18px}
   details.settings:not([open]) > *:not(summary){display:block}
-  footer{display:none}
-}
+  }
 </style>
 </head>
 <body>
@@ -181,7 +171,6 @@ footer [aria-current="page"]{color:var(--ink);font-weight:700;text-decoration:no
         <p>Project &amp; Program Manager · PMO, transformation &amp; AI product delivery · PMP® · PSM I</p>
       </div>
     </div>
-    <div class="chips" role="group" aria-label="Filter cards by career stage" id="chips"></div>
   </div>
 </header>
 
@@ -205,7 +194,7 @@ footer [aria-current="page"]{color:var(--ink);font-weight:700;text-decoration:no
     </aside>
 
     <section class="col done" aria-labelledby="h-done">
-      <div class="col-head"><span id="h-done">Done</span><span class="count" id="n-done">8</span></div>
+      <div class="col-head"><span id="h-done">Delivered</span><span class="count" id="n-done">8</span></div>
       <div class="col-body" id="body-done"></div>
     </section>
 
@@ -215,10 +204,10 @@ footer [aria-current="page"]{color:var(--ink);font-weight:700;text-decoration:no
     </section>
 
     <section class="col backlog" aria-labelledby="h-back">
-      <div class="col-head"><span id="h-back">Backlog</span><span class="count">1</span></div>
+      <div class="col-head"><span id="h-back">Up next</span><span class="count">1</span></div>
       <div class="col-body">
         <div class="next">
-          <div class="key">DR-NEXT · Unassigned</div>
+          <div class="key">DR-NEXT</div>
           <h3>Your next program?</h3>
           
           <div class="row">
@@ -232,7 +221,7 @@ footer [aria-current="page"]{color:var(--ink);font-weight:700;text-decoration:no
   <p class="sr-only" id="live" aria-live="polite" style="position:absolute;left:-9999px"></p>
 
   <details class="settings" open>
-    <summary>Board settings / Team</summary>
+    <summary>Board settings</summary>
     <div class="settings-grid">
       <div>
         <h3>Education</h3>
@@ -271,16 +260,6 @@ footer [aria-current="page"]{color:var(--ink);font-weight:700;text-decoration:no
   </details>
 </main>
 
-<footer>
-  <nav aria-label="Other versions">
-    <span>Other versions:</span>
-    <a href="../">Roadmap</a>
-    <a href="../status/">Status report</a>
-    <a href="../board/" aria-current="page">Board</a>
-    <a href="../releases/">Release notes</a>
-    <a href="../meet/">Meet</a>
-  </nav>
-</footer>
 
 <div class="scrim" id="scrim"></div>
 <aside class="drawer" id="drawer" role="dialog" aria-modal="true" aria-labelledby="d-title" aria-hidden="true">
@@ -334,7 +313,7 @@ footer [aria-current="page"]{color:var(--ink);font-weight:700;text-decoration:no
     b.type="button"; b.dataset.phase=c.phase; b.dataset.key=c.key;
     b.setAttribute("aria-haspopup","dialog");
     var k=el("span","key"); k.appendChild(el("span",null,c.key));
-    k.appendChild(el("span",c.status==="progress"?"badge-live":null,c.status==="progress"?"In progress":"Done"));
+    k.appendChild(el("span",c.status==="progress"?"badge-live":null,c.status==="progress"?"In progress":"Delivered"));
     b.appendChild(k);
     b.appendChild(el("span","title",c.title));
     b.appendChild(el("span","org",c.org));
@@ -352,7 +331,11 @@ footer [aria-current="page"]{color:var(--ink);font-weight:700;text-decoration:no
   }
 
   var lastPhase=null;
-  CARDS.forEach(function(c){
+  var MON={Jan:0,Feb:1,Mar:2,Apr:3,May:4,Jun:5,Jul:6,Aug:7,Sep:8,Oct:9,Nov:10,Dec:11};
+  function ym(t){var m=/([A-Z][a-z]{2}) (\d{4})/.exec(t);return m?+m[2]*12+MON[m[1]]:1e9;}
+  function span(c){var p=c.dates.split(/\s[\u2013-]\s/);return [ym(p[1]||""),ym(p[0]||"")];}
+  var ORDERED=CARDS.slice().sort(function(a,b){var x=span(a),y=span(b);return y[0]-x[0]||y[1]-x[1];});
+  ORDERED.forEach(function(c){
     var host=c.status==="progress"?bodyProg:bodyDone;
     if(c.status!=="progress" && c.phase!==lastPhase){
       var g=el("div","group"); g.dataset.phase=c.phase; g.appendChild(lbl(c.phase));
@@ -366,35 +349,11 @@ footer [aria-current="page"]{color:var(--ink);font-weight:700;text-decoration:no
   var allSk=document.getElementById("allskills");
   SKILLS.forEach(function(s){allSk.appendChild(el("span","pill",s));});
 
-  /* filters */
-  var chipBox=document.getElementById("chips"), current="all";
-  var chipDefs=[["all","All"],["bank","Banking"],["eu","EU & donor programmes"],["bids","International bids"],["pmo","PMO & transformation"],["ai","AI product projects"]];
-  var chipEls=chipDefs.map(function(d){
-    var b=el("button","chip",d[1]); b.type="button"; b.dataset.f=d[0];
-    b.setAttribute("aria-pressed",d[0]==="all"?"true":"false");
-    b.addEventListener("click",function(){current=d[0];applyFilter();});
-    chipBox.appendChild(b); return b;
-  });
-  function applyFilter(){
-    chipEls.forEach(function(b){b.setAttribute("aria-pressed",b.dataset.f===current?"true":"false");});
-    var nd=0,np=0;
-    cardEls.forEach(function(c){
-      var show=current==="all"||c.dataset.phase===current;
-      c.hidden=!show;
-      if(show){ if(c.classList.contains("cur"))np++; else nd++; }
-    });
-    groupEls.forEach(function(g){g.hidden=!(current==="all"||g.dataset.phase===current);});
-    emptyDone.hidden=nd>0; emptyProg.hidden=np>0;
-    document.getElementById("n-done").textContent=nd;
-    document.getElementById("n-prog").textContent=np;
-    document.getElementById("live").textContent="Showing "+(nd+np)+" cards";
-  }
-
   /* drawer */
   var drawer=document.getElementById("drawer"), scrim=document.getElementById("scrim");
   var dBody=document.getElementById("d-body"), closeBtn=document.getElementById("d-close");
   var opener=null;
-  var bg=[document.getElementById("topbar"),document.getElementById("main"),document.querySelector("footer")];
+  var bg=[document.getElementById("topbar"),document.getElementById("main")];
 
   function openDrawer(c,from){
     opener=from;
@@ -402,7 +361,7 @@ footer [aria-current="page"]{color:var(--ink);font-weight:700;text-decoration:no
     document.getElementById("d-title").textContent=c.title;
     dBody.textContent="";
     var live=c.status==="progress";
-    dBody.appendChild(el("span","status"+(live?" live":""),"Status: "+(live?"In progress":"Done")));
+    dBody.appendChild(el("span","status"+(live?" live":""),"Status: "+(live?"In progress":"Delivered")));
     var dl=el("dl","fields");
     function f(t,node){dl.appendChild(el("dt",null,t));var dd=el("dd");if(typeof node==="string")dd.textContent=node;else dd.appendChild(node);dl.appendChild(dd);}
     f("Organisation",c.org); f("Dates",c.dates);
@@ -444,7 +403,6 @@ footer [aria-current="page"]{color:var(--ink);font-weight:700;text-decoration:no
       else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus();}
     }
   });
-  applyFilter();
 })();
 </script>
 </body>
